@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --gold: #d4af37;
+  --gold-light: #f0d78c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-luxury-gold to-luxury-gold-light bg-clip-text text-transparent;
+  }
+
+  .border-gradient-gold {
+    border-image: linear-gradient(135deg, #d4af37, #f0d78c) 1;
+  }
+
+  .card-luxury {
+    @apply bg-luxury-card border border-luxury-border rounded-xl;
+  }
+
+  .btn-gold {
+    @apply bg-gradient-to-r from-luxury-gold to-amber-600 text-black font-semibold px-6 py-2.5 rounded-lg
+           hover:from-luxury-gold-light hover:to-luxury-gold transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline-gold {
+    @apply border border-luxury-gold text-luxury-gold px-6 py-2.5 rounded-lg
+           hover:bg-luxury-gold/10 transition-all duration-200;
+  }
+
+  .input-luxury {
+    @apply w-full bg-luxury-dark border border-luxury-border rounded-lg px-4 py-2.5
+           text-white placeholder-luxury-muted focus:outline-none focus:border-luxury-gold
+           transition-colors duration-200;
+  }
+
+  .shimmer-loading {
+    background: linear-gradient(
+      90deg,
+      #1a1a1a 25%,
+      #2a2a2a 50%,
+      #1a1a1a 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 3px;
+}

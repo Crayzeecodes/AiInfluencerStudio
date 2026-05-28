@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Influencer {
+  id             String   @id @default(cuid())
+  name           String
+  age            Int?
+  ethnicity      String?
+  skinTone       String?
+  hairStyle      String?
+  hairColor      String?
+  eyeColor       String?
+  bodyType       String?
+  bio            String?
+  basePrompt     String
+  negativePrompt String   @default("cartoon, anime, distorted, deformed, ugly, blurry, low quality, extra limbs, bad anatomy, watermark")
+  seed           Int      @default(42)
+  profilePic          String?
+  referenceImagePath  String?
+  modelName      String   @default("realisticVisionV60B1_v51HyperVAE.safetensors")
+  stylePresetIds String   @default("[]")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  images GeneratedImage[]
+}
+
+model GeneratedImage {
+  id           String   @id @default(cuid())
+  influencerId String
+  influencer   Influencer @relation(fields: [influencerId], references: [id], onDelete: Cascade)
+  imageUrl     String
+  scenePrompt  String?
+  tags         String   @default("[]")
+  createdAt    DateTime @default(now())
+}
+
+model StylePreset {
+  id             String @id @default(cuid())
+  name           String @unique
+  promptTemplate String
+  thumbnail      String?
+  category       String @default("general")
+}
+
+model ScenePreset {
+  id          String @id @default(cuid())
+  name        String @unique
+  prompt      String
+  thumbnail   String?
+}
+
+model AppSettings {
+  id              String @id @default("default")
+  comfyUiUrl      String @default("http://127.0.0.1:8188")
+  defaultModel    String @default("realisticVisionV60B1_v51HyperVAE.safetensors")
+  imageWidth      Int    @default(768)
+  imageHeight     Int    @default(768)
+  steps           Int    @default(40)
+  cfgScale        Float  @default(6)
+  samplerName      String @default("dpmpp_2m")
+  scheduler        String @default("karras")
+  denoiseStrength  Float  @default(0.65)
+}
